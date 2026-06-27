@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Henke Insurance Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #1A2D42;
+      --navy-dark: #122030;
+      --gold:      #B8883C;
+      --gold-lt:   #CFA058;
+      --text:      #242424;
+      --muted:     #999;
+      --light:     #C8C4BE;
+      --border:    #E4E1DC;
+      --off-white: #FDFBF8;
+      --cream:     #F5F2EC;
+      --green:     #3A6347;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #fff;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════════════════
+       HEADER / NAV
+    ═══════════════════════════════════════════ */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 76px;
+      padding: 0 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Logo */
+    .logo { text-decoration: none; display: flex; align-items: flex-end; gap: 0; line-height: 1; }
+
+    .logo-h {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 500;
+      color: #1a1a1a;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      /* Stylized H — partial border mimics the logo's architectural crossbar */
+      display: inline-block;
+      border-left: 3px solid #1a1a1a;
+      padding-left: 3px;
+    }
+
+    .logo-rest {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 400;
+      font-style: italic;
+      color: #1a1a1a;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      margin-left: 1px;
+    }
+
+    .logo-sub-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      margin-left: 10px;
+      margin-bottom: 3px;
+    }
+
+    .logo-rule {
+      width: 100%;
+      height: 1px;
+      background: #ccc;
+      margin-bottom: 4px;
+    }
+
+    .logo-sub {
+      font-family: 'Cormorant SC', serif;
+      font-size: 0.5rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      color: #aaa;
+      white-space: nowrap;
+    }
+
+    /* Nav */
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .site-nav a {
+      font-size: 0.76rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: #999;
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+
+    .site-nav a:hover { color: #333; }
+
+    .site-nav a.nav-contact {
+      font-weight: 600;
+      color: #1a1a1a;
+      cursor: pointer;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    .hero {
+      padding-top: 76px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-left: 72px;
+      padding-right: 72px;
+    }
+
+    .hero-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 300;
+      color: #D4D0CA;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      max-width: 640px;
+    }
+
+    /* ═══════════════════════════════════════════
+       SERVICING CONTENT
+    ═══════════════════════════════════════════ */
+    .servicing-section {
+      padding: 80px 0 90px;
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 72px;
+    }
+
+    .servicing-inner {
+      max-width: 420px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+
+    .thin-rule {
+      width: 180px;
+      height: 1px;
+      background: #ddd;
+      margin-bottom: 24px;
+    }
+
+    .body-text {
+      font-size: 0.845rem;
+      font-weight: 300;
+      color: #666;
+      line-height: 1.9;
+    }
+
+    /* ═══════════════════════════════════════════
+       OUR CARRIERS
+    ═══════════════════════════════════════════ */
+    .carriers-section {
+      padding: 70px 72px 80px;
+      border-top: 1px solid var(--border);
+    }
+
+    .carriers-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .carrier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .carrier-cell {
+      border: 1px solid var(--border);
+      margin: -1px 0 0 -1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      min-height: 88px;
+      transition: background 0.15s;
+    }
+
+    .carrier-cell:hover { background: #FAFAF8; }
+
+    /* Each carrier styled distinctively */
+    .cn { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #444; text-align: center; line-height: 1.45; font-family: 'Inter', sans-serif; }
+    .cn-serif { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #2a2a2a; text-align: center; line-height: 1.2; }
+    .cn-wide  { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; color: #333; }
+    .cn-sub   { font-size: 0.55rem; font-weight: 300; letter-spacing: 0.08em; color: #888; display: block; margin-top: 3px; text-transform: none; }
+    .cn-bold  { font-weight: 800; font-size: 0.85rem; letter-spacing: 0.05em; color: #1a1a1a; }
+    .cn-italic { font-style: italic; }
+    .cn-blue  { color: #1B3A6B; }
+    .cn-green { color: #2A6040; }
+    .cn-red   { color: #C0392B; }
+    .cn-orange { color: #E87722; }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-logo { display: flex; align-items: flex-end; }
+    .footer-logo .logo-h   { font-size: 1.8rem; }
+    .footer-logo .logo-rest{ font-size: 1.8rem; }
+    .footer-logo .logo-sub { font-size: 0.46rem; }
+
+    .footer-info {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: #999;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════════════
+       MODAL OVERLAY
+    ═══════════════════════════════════════════ */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(12, 22, 35, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .overlay-close-btn {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.8);
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .overlay-close-btn:hover {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+    }
+
+    .overlay-close-btn svg {
+      width: 15px; height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+
+    /* ═══════════════════════════════════════════
+       CONTACT WINDOW (inside modal)
+    ═══════════════════════════════════════════ */
+    .cwindow {
+      width: 100%;
+      max-width: 860px;
+      display: grid;
+      grid-template-columns: 272px 1fr;
+      background: var(--off-white);
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.35), 0 4px 16px rgba(0,0,0,0.15);
+      transform: translateY(14px) scale(0.99);
+      transition: transform 0.28s cubic-bezier(.22,.68,0,1.2);
+    }
+
+    .overlay.open .cwindow {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Left panel */
+    .cpanel-left {
+      background: var(--navy);
+      padding: 48px 34px 44px;
+      display: flex;
+      flex-direction: column;
+      background-image: radial-gradient(circle, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .clogo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .clogo-sub {
+      font-family: 'Cormorant SC', serif;
+      font-size: 0.48rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: var(--gold-lt);
+      margin-top: 5px;
+    }
+
+    .cgold-rule {
+      width: 36px; height: 2px;
+      background: var(--gold);
+      margin: 26px 0;
+    }
+
+    .cpanel-desc {
+      font-size: 0.79rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.5);
+      line-height: 1.8;
+    }
+
+    .ccontact-list {
+      margin-top: auto;
+      padding-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .ccontact-label {
+      font-size: 0.56rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .ccontact-value {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.75);
+      line-height: 1.55;
+    }
+
+    .ccontact-value a { color: inherit; text-decoration: none; }
+
+    /* Right panel */
+    .cpanel-right {
+      padding: 48px 44px 40px;
+      border-left: 3px solid var(--gold);
+      position: relative;
+    }
+
+    .cform-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .cform-note {
+      font-size: 0.76rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 18px;
+    }
+
+    .fg      { display: flex; flex-direction: column; }
+    .fg.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.57rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 6px;
+      user-select: none;
+    }
+
+    label .opt {
+      font-weight: 400; letter-spacing: .04em;
+      text-transform: none; color: var(--muted);
+      font-size: 0.62rem; margin-left: 4px;
+    }
+
+    input, select, textarea {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.845rem;
+      font-weight: 400;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color .18s, box-shadow .18s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #C8C4BE; font-weight: 300;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184,136,60,.12);
+    }
+
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23aaa' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    .fg.error input,
+    .fg.error select,
+    .fg.error textarea { border-color: #A82A20; box-shadow: 0 0 0 3px rgba(168,42,32,.09); }
+
+    .err-msg {
+      font-size: 0.66rem; color: #A82A20;
+      margin-top: 4px; display: none;
+    }
+
+    .fg.error .err-msg { display: block; }
+
+    .submit-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .privacy {
+      flex: 1;
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .btn-send {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--navy);
+      border: none;
+      padding: 12px 26px;
+      border-radius: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .18s, transform .1s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-send:hover  { background: var(--navy-dark); }
+    .btn-send:active { transform: scale(.98); }
+    .btn-send:disabled { opacity: .55; cursor: default; }
+
+    .spinner {
+      width: 12px; height: 12px;
+      border: 2px solid rgba(255,255,255,.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+
+    .btn-send.loading .spinner { display: block; }
+    .btn-send.loading .btn-label { opacity: .7; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Success */
+    .success-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 52px 24px;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .success-screen.vis { opacity: 1; }
+
+    .check-ring {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: rgba(58,99,71,.1);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .check-ring svg {
+      width: 24px; height: 24px;
+      stroke: var(--green);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .success-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .success-body {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 290px;
+      margin-bottom: 26px;
+    }
+
+    .btn-again {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: none;
+      border: 1px solid var(--gold);
+      padding: 9px 20px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background .18s;
+    }
+
+    .btn-again:hover { background: rgba(184,136,60,.08); }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 700px) {
+      .site-header { padding: 0 24px; height: 64px; }
+      .hero { padding-left: 28px; padding-right: 28px; padding-top: 64px; }
+      .servicing-section { padding-right: 28px; }
+      .servicing-inner { max-width: 100%; }
+      .carriers-section { padding: 48px 24px 60px; }
+      .carrier-grid { grid-template-columns: repeat(2, 1fr); }
+      .site-footer { padding: 36px 24px; }
+
+      .cwindow {
+        grid-template-columns: 1fr;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+      .cpanel-left  { padding: 32px 28px 28px; }
+      .ccontact-list { flex-direction: row; flex-wrap: wrap; gap: 12px 24px; padding-top: 20px; }
+      .cpanel-right { padding: 32px 26px 28px; border-left: none; border-top: 3px solid var(--gold); }
+      .form-grid { grid-template-columns: 1fr; }
+      .fg.full { grid-column: 1; }
+      .submit-row { flex-direction: column; align-items: flex-start; }
+      .btn-send { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <a class="logo" href="#">
+    <span class="logo-h">H</span><span class="logo-rest">enke</span>
+    <div class="logo-sub-wrap">
+      <div class="logo-rule"></div>
+      <span class="logo-sub">Insurance Agency</span>
+    </div>
+  </a>
+  <nav class="site-nav">
+    <a href="#about">About</a>
+    <a href="#carriers">Our Carriers</a>
+    <a href="#" class="nav-contact" id="openContact">Contact</a>
+  </nav>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="about">
+  <h1 class="hero-heading">Servicing<br>Your Policy</h1>
+</section>
+
+<!-- ═══ SERVICING CONTENT ═══ -->
+<section class="servicing-section">
+  <div class="servicing-inner">
+    <h2 class="section-title">Servicing your policy</h2>
+    <div class="thin-rule"></div>
+    <p class="body-text">
+      As a local agent, we understand that unlike many of the companies
+      we represent, we are not available 24/7. Below, you'll find contact
+      information in order to report a claim, make a payment or contact
+      customer service for all of our carriers. For continued access, links
+      are available to create an online account through each carrier.
+      The benefits to an online account can include access to paperless
+      billing, scheduling automatic payments, and access to your policy
+      and policy history.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ CARRIERS ═══ -->
+<section class="carriers-section" id="carriers">
+  <h2 class="carriers-title">Our Carriers</h2>
+
+  <div class="carrier-grid">
+
+    <div class="carrier-cell">
+      <div class="cn cn-blue">
+        <span style="font-weight:700;font-size:.62rem;letter-spacing:.18em;">THE</span><br>
+        <span style="font-weight:800;font-size:.8rem;letter-spacing:.12em;">ANDOVER</span><br>
+        <span style="font-weight:400;font-size:.58rem;letter-spacing:.2em;">COMPANIES</span>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div class="cn cn-wide" style="font-size:.88rem;letter-spacing:.28em;color:#1a1a1a;font-weight:700;">CHUBB</div>
+    </div>
+
+    <div class="carrier-cell">
+      <div style="text-align:center;">
+        <div class="cn-serif" style="font-size:.9rem;color:#7B3F2B;">Dryden Mutual</div>
+        <div class="cn" style="font-size:.52rem;letter-spacing:.1em;color:#999;margin-top:2px;text-transform:none;">Since 1860</div>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div class="cn cn-green" style="font-size:.6rem;letter-spacing:.1em;font-weight:600;text-align:center;">
+        ERIE AND NIAGARA<br>
+        <span style="font-weight:400;font-size:.52rem;letter-spacing:.06em;">INSURANCE ASSOCIATION</span>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div style="text-align:center;">
+        <div class="cn cn-red" style="font-size:.78rem;font-weight:800;letter-spacing:.1em;">FARMERS</div>
+        <div class="cn" style="font-size:.52rem;letter-spacing:.14em;color:#999;margin-top:2px;">INSURANCE</div>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div class="cn cn-bold" style="font-style:italic;letter-spacing:.02em;font-size:.92rem;color:#1a1a1a;">HAGERTY</div>
+    </div>
+
+    <div class="carrier-cell">
+      <div style="text-align:center;">
+        <div class="cn" style="font-size:.5rem;letter-spacing:.12em;color:#999;margin-bottom:2px;">THE</div>
+        <div class="cn cn-blue" style="font-size:.78rem;font-weight:700;letter-spacing:.06em;">Hanover</div>
+        <div class="cn" style="font-size:.5rem;letter-spacing:.1em;color:#999;margin-top:1px;">INSURANCE GROUP</div>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div style="text-align:center;">
+        <div class="cn cn-blue" style="font-weight:700;font-size:.7rem;letter-spacing:.12em;">MAIN STREET</div>
+        <div class="cn cn-blue" style="font-weight:700;font-size:.7rem;letter-spacing:.12em;">AMERICA</div>
+        <div class="cn" style="font-size:.5rem;letter-spacing:.1em;color:#999;margin-top:2px;">INSURANCE</div>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div class="cn-serif" style="font-size:1.25rem;font-weight:600;color:#009FDB;">
+        <span style="font-weight:800;">Met</span><span style="font-weight:400;">Life</span>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div style="text-align:center;">
+        <div class="cn" style="font-size:.68rem;font-weight:700;letter-spacing:.1em;color:#1a1a1a;">NATIONAL<br>GENERAL</div>
+        <div class="cn" style="font-size:.5rem;letter-spacing:.05em;color:#999;margin-top:3px;">an <span style="color:#0072CE;">Allstate</span> company</div>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div style="text-align:center;">
+        <div class="cn cn-blue" style="font-size:.88rem;font-weight:800;letter-spacing:.08em;">nycm</div>
+        <div class="cn" style="font-size:.5rem;letter-spacing:.16em;color:#999;margin-top:2px;">INSURANCE</div>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div class="cn" style="font-size:.56rem;letter-spacing:.08em;color:#1a1a1a;font-weight:600;text-align:center;line-height:1.55;">
+        PENNSYLVANIA<br>LUMBERMENS<br>
+        <span style="font-weight:400;color:#888;">MUTUAL</span>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div style="text-align:center;">
+        <div class="cn cn-green" style="font-size:.78rem;font-weight:600;letter-spacing:.04em;">Preferred</div>
+        <div class="cn cn-green" style="font-size:.78rem;font-weight:400;letter-spacing:.04em;">Mutual</div>
+        <div class="cn" style="font-size:.48rem;letter-spacing:.08em;color:#999;margin-top:2px;font-style:italic;">Live Assured™</div>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div class="cn cn-bold cn-blue" style="font-style:italic;font-size:.95rem;letter-spacing:.04em;color:#005DAA;font-family:'Cormorant Garamond',serif;font-weight:700;">
+        PROGRESSIVE
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div style="text-align:center;">
+        <div style="display:inline-flex;align-items:center;gap:0;">
+          <span style="background:#E31837;color:#fff;font-size:.7rem;font-weight:700;padding:2px 6px;letter-spacing:.04em;">Safeco</span>
+          <span class="cn" style="font-size:.62rem;font-weight:500;color:#333;margin-left:5px;letter-spacing:.04em;">Insurance™</span>
+        </div>
+        <div class="cn" style="font-size:.48rem;letter-spacing:.06em;color:#999;margin-top:3px;">A Liberty Mutual Company</div>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div style="text-align:center;">
+        <div class="cn cn-green" style="font-size:.7rem;font-weight:700;letter-spacing:.1em;">SECURITY MUTUAL</div>
+        <div class="cn" style="font-size:.52rem;letter-spacing:.12em;color:#999;margin-top:2px;">INSURANCE CO.</div>
+        <div class="cn" style="font-size:.46rem;letter-spacing:.06em;color:#aaa;margin-top:1px;font-style:italic;">Established 1887</div>
+      </div>
+    </div>
+
+    <div class="carrier-cell">
+      <div style="text-align:center;">
+        <div class="cn cn-blue" style="font-size:.65rem;font-weight:600;letter-spacing:.06em;">Utica National</div>
+        <div class="cn" style="font-size:.56rem;letter-spacing:.08em;color:#888;margin-top:2px;">INSURANCE GROUP</div>
+      </div>
+    </div>
+
+    <!-- Filler cell to keep grid balanced -->
+    <div class="carrier-cell" style="background:#FAFAF8;"></div>
+
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="footer-logo logo">
+    <span class="logo-h">H</span><span class="logo-rest">enke</span>
+    <div class="logo-sub-wrap">
+      <div class="logo-rule"></div>
+      <span class="logo-sub">Insurance Agency</span>
+    </div>
+  </div>
+  <p class="footer-info">
+    29 East Market Street &nbsp;·&nbsp; Red Hook, NY 12571<br>
+    (845) 876-4321
+  </p>
+</footer>
+
+
+<!-- ═══ MODAL / CONTACT WINDOW ═══ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Contact Henke Insurance Agency">
+
+  <button class="overlay-close-btn" id="closeOverlay" aria-label="Close">
+    <svg viewBox="0 0 16 16" fill="none">
+      <line x1="2" y1="2" x2="14" y2="14"/><line x1="14" y1="2" x2="2" y2="14"/>
+    </svg>
+  </button>
+
+  <div class="cwindow">
+
+    <!-- Left panel -->
+    <div class="cpanel-left">
+      <div>
+        <div class="clogo-name">Henke</div>
+        <div class="clogo-sub">Insurance Agency</div>
+      </div>
+      <div class="cgold-rule"></div>
+      <p class="cpanel-desc">
+        We're a local agency — not available around the clock, but here
+        when it counts. Send us a message and we'll respond by the next
+        business day.
+      </p>
+      <div class="ccontact-list">
+        <div>
+          <span class="ccontact-label">Visit</span>
+          <span class="ccontact-value">29 East Market Street<br>Red Hook, NY 12571</span>
+        </div>
+        <div>
+          <span class="ccontact-label">Call</span>
+          <span class="ccontact-value"><a href="tel:+18458764321">(845) 876-4321</a></span>
+        </div>
+        <div>
+          <span class="ccontact-label">Hours</span>
+          <span class="ccontact-value">Mon – Fri, 9 am – 5 pm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="cpanel-right">
+
+      <!-- Form -->
+      <div id="formWrap">
+        <div class="cform-title">Send Us a Message</div>
+        <p class="cform-note">For after-hours emergencies, please contact your carrier directly.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+
+            <div class="fg" id="fg-name">
+              <label for="f-name">Full Name</label>
+              <input type="text" id="f-name" name="name" placeholder="Jane Smith" autocomplete="name">
+              <span class="err-msg">Please enter your name.</span>
+            </div>
+
+            <div class="fg" id="fg-email">
+              <label for="f-email">Email Address</label>
+              <input type="email" id="f-email" name="email" placeholder="jane@example.com" autocomplete="email">
+              <span class="err-msg">Please enter a valid email.</span>
+            </div>
+
+            <div class="fg">
+              <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+              <input type="tel" id="f-phone" name="phone" placeholder="(845) 555-0100" autocomplete="tel">
+            </div>
+
+            <div class="fg" id="fg-topic">
+              <label for="f-topic">Reason for Contact</label>
+              <select id="f-topic" name="topic">
+                <option value="" disabled selected>Select a topic…</option>
+                <option value="claim">Report a Claim</option>
+                <option value="payment">Make a Payment</option>
+                <option value="policy">Policy Question</option>
+                <option value="new">New Coverage Inquiry</option>
+                <option value="carrier">Carrier Information</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="err-msg">Please choose a topic.</span>
+            </div>
+
+            <div class="fg full" id="fg-message">
+              <label for="f-message">Message</label>
+              <textarea id="f-message" name="message" placeholder="How can we help you?"></textarea>
+              <span class="err-msg">Please include a message.</span>
+            </div>
+
+          </div>
+
+          <div class="submit-row">
+            <span class="privacy">Your information is never shared with third parties.</span>
+            <button type="submit" class="btn-send" id="submitBtn">
+              <div class="spinner"></div>
+              <span class="btn-label">Send Message</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success state -->
+      <div class="success-screen" id="successScreen">
+        <div class="check-ring">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="success-title">Message Received</div>
+        <p class="success-body">
+          Thank you for reaching out to Henke Insurance Agency.
+          A member of our team will be in touch within one business day.
+        </p>
+        <button class="btn-again" id="resetBtn">Send Another Message</button>
+      </div>
+
+    </div>
+  </div><!-- /cwindow -->
+</div><!-- /overlay -->
+
+
+<script>
+  /* ── Modal open / close ── */
+  const overlay      = document.getElementById('overlay');
+  const openBtn      = document.getElementById('openContact');
+  const closeBtn     = document.getElementById('closeOverlay');
+
+  function openModal(e) {
+    e && e.preventDefault();
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('f-name').focus();
+  }
+
+  function closeModal() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeModal();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+  });
+
+  /* ── Form validation & submit ── */
+  const form      = document.getElementById('contactForm');
+  const formWrap  = document.getElementById('formWrap');
+  const success   = document.getElementById('successScreen');
+  const submitBtn = document.getElementById('submitBtn');
+  const resetBtn  = document.getElementById('resetBtn');
+
+  const rules = [
+    { id: 'f-name',    grp: 'fg-name',    ok: v => v.trim().length >= 2 },
+    { id: 'f-email',   grp: 'fg-email',   ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+    { id: 'f-topic',   grp: 'fg-topic',   ok: v => v !== '' },
+    { id: 'f-message', grp: 'fg-message', ok: v => v.trim().length >= 6 },
+  ];
+
+  function validate() {
+    let pass = true;
+    rules.forEach(({ id, grp, ok }) => {
+      const el = document.getElementById(id);
+      const g  = document.getElementById(grp);
+      if (!ok(el.value)) { g.classList.add('error'); pass = false; }
+      else               { g.classList.remove('error'); }
+    });
+    return pass;
+  }
+
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', () => el.closest('.fg')?.classList.remove('error'));
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    submitBtn.disabled = true;
+    submitBtn.classList.add('loading');
+
+    /* ─────────────────────────────────────────────────────────────────
+       CONNECT A REAL BACKEND HERE
+       Replace the setTimeout with a fetch() to your mail endpoint:
+
+       const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({
+           name:    document.getElementById('f-name').value,
+           email:   document.getElementById('f-email').value,
+           phone:   document.getElementById('f-phone').value,
+           topic:   document.getElementById('f-topic').value,
+           message: document.getElementById('f-message').value,
+         }),
+       });
+
+       Sign up free at formspree.io — no server required.
+    ───────────────────────────────────────────────────────────────── */
+    await new Promise(r => setTimeout(r, 1000));
+
+    formWrap.style.display = 'none';
+    success.style.display  = 'flex';
+    requestAnimationFrame(() => success.classList.add('vis'));
+  });
+
+  resetBtn.addEventListener('click', () => {
+    form.reset();
+    rules.forEach(({ grp }) => document.getElementById(grp).classList.remove('error'));
+    submitBtn.disabled = false;
+    submitBtn.classList.remove('loading');
+    success.classList.remove('vis');
+    setTimeout(() => {
+      success.style.display = 'none';
+      formWrap.style.display = 'block';
+    }, 250);
+  });
+</script>
+
+</body>
+</html>
